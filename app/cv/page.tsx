@@ -33,7 +33,7 @@ function Named({ name, href, venue }: { name: string; href: string; venue?: stri
 /** What was done at each position in `experience`, keyed by organisation. */
 const workAt: Record<string, React.ReactNode[]> = {
   'Stanford University': [
-    <>Proposed <Named name="UniAction" href="#pub-uniaction" />, a unified action{NB}conditioning framework for world models. Each action is represented as sparse elements with a semantic identity and spatiotemporal coordinates in the video model’s own positional space, so one model trained jointly on force, camera, hand pose and robot pose outperforms action{NB}specific&nbsp;experts.</>,
+    <>Proposed <Named name="UniAction" href="#pub-uniaction" venue="ICLR 2027" />, a unified action{NB}conditioning framework for world models. Each action is represented as sparse elements with a semantic identity and spatiotemporal coordinates in the video model’s own positional space, so one model trained jointly on force, camera, hand pose and robot pose outperforms action{NB}specific&nbsp;experts.</>,
   ],
   ByteDance: [
     <>Proposed <Named name="Ring Forcing" href="#pub-ring-forcing" venue="ECCV 2026" />, a long{NB}term memory framework for autoregressive video diffusion that enables minute{NB}scale generation with robust object permanence and precise retrieval of&nbsp;distant&nbsp;history.</>,

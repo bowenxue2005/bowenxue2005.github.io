@@ -77,7 +77,7 @@ export const works: Work[] = [
     title: 'UniAction',
     subtitle: 'Unified Action Conditioning for World Models',
     credit: 'Bowen Xue*, Zizhang Li*, Hong-Xing Yu, and Jiajun Wu',
-    date: 'Oct 2026',
+    venue: 'ICLR 2027',
     description:
       'Every action tells a world model what it is and where and when it acts, so one model can learn from all of them together and beat per‑action experts.',
     media: { kind: 'video', src: '/media/uniaction.mp4', poster: '/media/uniaction.webp', width: 832, height: 480 },

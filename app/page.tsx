@@ -9,6 +9,7 @@ const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 // Venues and organisations are set in weight, as on the earlier site.
 const news = [
+  { date: 'Dec 2026', dateTime: '2026-12', content: <>UniAction was accepted to <span className="hl">ICLR 2027</span>.</> },
   { date: 'Oct 2026', dateTime: '2026-10', content: <>Released <a href="https://github.com/FlashML-org/FreeVideo" {...external}>FreeVideo</a>, an open‑source inference engine for MiniMax H3 on consumer GPUs.</> },
   { date: 'Jun 2026', dateTime: '2026-06', content: <>Ring Forcing was accepted to <span className="hl">ECCV 2026</span>.</> },
   { date: 'Jun 2026', dateTime: '2026-06', content: <>Joined <a className="person" href="https://jiajunwu.com/" {...external}>Prof. Jiajun Wu</a>’s group at <span className="hl">Stanford University</span> as a research intern.</> },
