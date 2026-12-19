@@ -214,8 +214,7 @@ a.badge:hover { border-color: #cdd3db; background: var(--chip); color: var(--ink
 .cv-title { min-width: 0; color: var(--ink); font-size: 1.0625rem; font-weight: 650; line-height: 1.45; text-wrap: balance; }
 .cv-when { flex: none; color: var(--muted); font-size: 0.9375rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cv-sub { margin-top: 2px; color: var(--soft); font-size: 0.9375rem; line-height: 1.55; }
-.cv-text, .cv-bullets, .cv-topics { max-width: 50rem; }
-.cv-text { margin-top: 8px; }
+.cv-bullets { max-width: 50rem; }
 
 /* Publications, numbered, with the venue leading the links. */
 .cv-pubs { display: grid; gap: 26px; padding: 0; list-style: none; }
@@ -237,7 +236,6 @@ a.badge:hover { border-color: #cdd3db; background: var(--chip); color: var(--ink
 .cv-bullets strong a { color: inherit; }
 .cv-bullets strong a:hover { color: var(--violet); text-decoration: none; }
 .cv-venue { color: var(--violet); font-weight: 650; white-space: nowrap; }
-.cv-topics { margin-top: 10px; padding-left: 18px; color: var(--muted); font-size: 0.875rem; }
 
 .not-found { padding-top: 96px; }
 .not-found h1 { color: var(--ink); font-size: 1.75rem; font-weight: 650; }
@@ -273,8 +271,6 @@ a.badge:hover { border-color: #cdd3db; background: var(--chip); color: var(--ink
   .work-links { gap: 6px; }
   .work-links a { padding: 0 10px; }
   .cv-head h1 { font-size: 1.875rem; }
-  .cv-field > span:not(.cv-field-sep) { display: block; }
-  .cv-field-sep { display: none; }
   .cv-entry-head { flex-direction: column; }
   .cv-when { font-size: 0.875rem; }
   .cv-list { gap: 28px; }

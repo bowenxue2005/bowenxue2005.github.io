@@ -1,4 +1,4 @@
-import { experience, fullTitle, papers, plainText, projects, type Work } from '../content';
+import { experience, fullTitle, papers, plainText, positionText, projects, type Work } from '../content';
 import { profile } from '../profile';
 import { siteUrl } from '../site';
 
@@ -39,12 +39,12 @@ function body(): string {
     '',
     '## Education',
     '',
-    `- ${edu.school} (${edu.short}), ${edu.degree}, ${edu.when}. Expected graduation: ${edu.graduation}.`,
+    `- ${edu.school} (${edu.short}), ${edu.degree}, ${edu.when}.`,
     '',
     '## Research experience',
     '',
     ...experience.map((item) =>
-      `- ${item.org}, ${item.when}: ${item.role}${item.advisor ? ` with Prof. ${item.advisor}` : ''}. Topics: ${item.topics}.`),
+      `- ${item.org}, ${item.when}: ${positionText(item)}.`),
     '',
     '## Publications',
     '',

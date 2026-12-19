@@ -21,6 +21,7 @@ const person = {
   description: profile.description,
   jobTitle: 'Research Intern',
   affiliation: [
+    { '@type': 'CollegeOrUniversity', name: 'University of California, Berkeley', alternateName: 'UC Berkeley', url: 'https://www.berkeley.edu/' },
     { '@type': 'CollegeOrUniversity', name: 'Stanford University', url: 'https://www.stanford.edu/' },
     {
       '@type': 'CollegeOrUniversity',

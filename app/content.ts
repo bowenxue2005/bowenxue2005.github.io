@@ -7,6 +7,8 @@
  * page that could be confirmed is simply left as text.
  */
 export const people: Record<string, string> = {
+  'Ion Stoica': 'https://people.eecs.berkeley.edu/~istoica/',
+  'Chenfeng Xu': 'https://www.chenfengx.com/',
   'Zizhang Li': 'https://kyleleey.github.io/',
   'Hong-Xing Yu': 'https://kovenyu.com/',
   'Jiajun Wu': 'https://jiajunwu.com/',
@@ -147,15 +149,15 @@ export const works: Work[] = [
   {
     id: 'nunchaku',
     kind: 'project',
-    title: 'nunchaku',
+    title: 'Nunchaku',
     subtitle: 'Identity‑preserving image generation for 4‑bit FLUX.1‑dev',
-    credit: 'Bowen Xue, contributor',
+    credit: 'Bowen Xue, core contributor',
     description:
-      'Added PuLID identity customization to nunchaku, a 4‑bit inference engine for diffusion models, and to its ComfyUI plugin.',
+      'Added PuLID identity customization to Nunchaku, a 4‑bit inference engine for diffusion models, and to its ComfyUI plugin.',
     media: {
       kind: 'figure',
       src: '/media/nunchaku.webp',
-      alt: 'A reference portrait beside the image generated from it by the PuLID node in nunchaku.',
+      alt: 'A reference portrait beside the image generated from it by the PuLID node in Nunchaku.',
       width: 832,
       height: 468,
       fit: 'photo',
@@ -170,43 +172,34 @@ export const works: Work[] = [
 export const papers = works.filter((work) => work.kind === 'paper');
 export const projects = works.filter((work) => work.kind === 'project');
 
-/** Research positions, newest first. The CV adds what was done at each. */
+/** Research positions, newest first, as on the CV. The CV page adds what was done at each. */
 export type Position = {
   org: string;
   when: string;
-  role: string;
-  /** Named after the role as "with Prof. …", and linked through `people`. */
-  advisor?: string;
-  topics: string;
+  /** The title held, where the position has no named advisor. */
+  role?: string;
+  /** Shown as "with Prof. …" and linked through `people`; `at` names an advisor's own institution. */
+  advisors?: { name: string; at?: string }[];
 };
 
 export const experience: Position[] = [
   {
-    org: 'Stanford University',
-    when: 'Jun 2026 – present',
-    role: 'Research intern',
-    advisor: 'Jiajun Wu',
-    topics: 'World Models, Controllable Video Generation',
+    org: 'UC Berkeley',
+    when: 'Oct 2026 – Present',
+    advisors: [{ name: 'Ion Stoica' }, { name: 'Chenfeng Xu', at: 'UT Austin' }],
   },
-  {
-    org: 'ByteDance',
-    when: 'Sep 2025 – May 2026',
-    role: 'Research intern',
-    topics: 'Long Video Generation, Autoregressive Diffusion',
-  },
-  {
-    org: 'MIT HAN Lab',
-    when: 'Apr 2025 – Feb 2026',
-    role: 'Research intern, remote',
-    topics: 'Diffusion Models, Quantization, Efficient Post-Training',
-  },
-  {
-    org: 'Tencent',
-    when: 'Nov 2024 – Sep 2025',
-    role: 'Research intern',
-    topics: 'Identity-Preserving Generation, Video Generation, Diffusion Models',
-  },
+  { org: 'Stanford University', when: 'Jun 2026 – Present', advisors: [{ name: 'Jiajun Wu' }] },
+  { org: 'ByteDance', when: 'Sep 2025 – May 2026', role: 'Research Intern' },
+  { org: 'MIT HAN Lab', when: 'Apr 2025 – Feb 2026', advisors: [{ name: 'Song Han' }] },
+  { org: 'Tencent', when: 'Nov 2024 – Sep 2025', role: 'Research Intern' },
 ];
+
+/** The line under a position as plain text: "with Prof. A and Prof. B (UT Austin)", or the title held. */
+export function positionText(item: Position): string {
+  if (!item.advisors) return item.role ?? '';
+  const names = item.advisors.map(({ name, at }) => `Prof. ${name}${at ? ` (${at})` : ''}`);
+  return `with ${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0]}`;
+}
 
 /**
  * Text for machines rather than for layout: non-breaking hyphens and spaces

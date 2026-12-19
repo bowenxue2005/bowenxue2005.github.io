@@ -3,7 +3,7 @@ import ProfileLinks from '../components/ProfileLinks';
 import StructuredData from '../components/StructuredData';
 import { Credit, keepTail } from '../components/WorkEntry';
 import { StarCount } from '../components/Stars';
-import { experience, papers, people, projects, type Work } from '../content';
+import { experience, papers, people, type Position, type Work } from '../content';
 import { repoFromUrl } from '../github';
 import { profile } from '../profile';
 import { siteUrl } from '../site';
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 const NB = '‑';
+const FREEVIDEO = 'https://github.com/FlashML-org/FreeVideo';
 const NUNCHAKU = 'https://github.com/nunchux-ai/nunchaku';
 const COMFYUI_NUNCHAKU = 'https://github.com/nunchux-ai/ComfyUI-nunchaku';
 
@@ -30,31 +31,26 @@ function Named({ name, href, venue }: { name: string; href: string; venue?: stri
   );
 }
 
-/** What was done at each position in `experience`, keyed by organisation. */
+/** What was done at each position in `experience`, keyed by organisation. The wording is the PDF CV's. */
 const workAt: Record<string, React.ReactNode[]> = {
+  'UC Berkeley': [
+    <>Author and maintainer of <Named name="FreeVideo" href={FREEVIDEO} /><StarCount repo="FlashML-org/FreeVideo" />, which runs MiniMax&nbsp;H3, a 33{NB}billion{NB}parameter video and image model, on a single consumer GPU with as little as 8&nbsp;GB of&nbsp;VRAM. Its adaptive execution planner streams the int8{NB}quantized model block by block across VRAM, system memory and&nbsp;disk.</>,
+  ],
   'Stanford University': [
-    <>Proposed <Named name="UniAction" href="#pub-uniaction" venue="ICLR 2027" />, a unified action{NB}conditioning framework for world models. Each action is represented as sparse elements with a semantic identity and spatiotemporal coordinates in the video model’s own positional space, so one model trained jointly on force, camera, hand pose and robot pose outperforms action{NB}specific&nbsp;experts.</>,
+    <>Proposed <Named name="UniAction" href="#pub-uniaction" venue="ICLR 2027" />, a unified action{NB}conditioning framework for world models: one model learns force, camera, hand and robot actions together and outperforms experts trained on each action&nbsp;alone.</>,
   ],
   ByteDance: [
-    <>Proposed <Named name="Ring Forcing" href="#pub-ring-forcing" venue="ECCV 2026" />, a long{NB}term memory framework for autoregressive video diffusion that enables minute{NB}scale generation with robust object permanence and precise retrieval of&nbsp;distant&nbsp;history.</>,
+    <>Proposed <Named name="Ring Forcing" href="#pub-ring-forcing" venue="ECCV 2026" />, ring{NB}structured training that teaches an autoregressive video diffusion model to retrieve distant history, so an object keeps its identity after leaving the frame for up to a&nbsp;minute.</>,
   ],
   'MIT HAN Lab': [
-    <>Designed <Named name="FourTune" href="#pub-fourtune" venue="ICML 2026" />, an end{NB}to{NB}end 4{NB}bit (W4A4G4) post{NB}training framework for diffusion models. It matches full{NB}precision fine{NB}tuning in customization, reinforcement learning and distillation, and on FLUX.1{NB}dev reduces memory by 2.25× and raises training throughput by 2.27× over&nbsp;BF16&nbsp;LoRA.</>,
-    <>Contributed to <Named name="nunchaku" href={NUNCHAKU} /><StarCount repo="nunchux-ai/nunchaku" /> and <Named name="ComfyUI-nunchaku" href={COMFYUI_NUNCHAKU} /><StarCount repo="nunchux-ai/ComfyUI-nunchaku" />, an inference engine for 4{NB}bit diffusion models and its ComfyUI plugin. Integrated PuLID identity customization into both, bringing identity{NB}preserving generation to&nbsp;4{NB}bit&nbsp;FLUX.1{NB}dev.</>,
+    <>Designed <Named name="FourTune" href="#pub-fourtune" venue="ICML 2026" />, the first training framework for diffusion models with 4{NB}bit weights, activations and gradients. It matches full{NB}precision quality in customization, reinforcement learning and distillation with 2.25× lower memory and 2.27× higher throughput than BF16 LoRA on&nbsp;FLUX.1{NB}dev.</>,
+    <>Core contributor to <Named name="Nunchaku" href={NUNCHAKU} /><StarCount repo="nunchux-ai/nunchaku" /> and <Named name={`ComfyUI${NB}Nunchaku`} href={COMFYUI_NUNCHAKU} /><StarCount repo="nunchux-ai/ComfyUI-nunchaku" />, the lab’s 4{NB}bit inference engine for diffusion models; integrated PuLID identity customization and built its ComfyUI&nbsp;nodes.</>,
   ],
   Tencent: [
-    <>Proposed <Named name="Stand-In" href="#pub-stand-in" venue="CVPR 2026" />, a lightweight and plug{NB}and{NB}play identity control framework for video generation. With about 1% additional parameters and 2,000 training pairs, it outperforms full{NB}parameter methods in video quality and&nbsp;identity&nbsp;preservation.</>,
-    <>Designed an identity{NB}preserving image generation algorithm that outperforms IP{NB}Adapter and InstantID with 4× faster inference. Fine{NB}tuned SDXL at scale for high{NB}quality generation and deployed the pipeline in&nbsp;<strong>WeChat&nbsp;Channels</strong>.</>,
+    <>Proposed <Named name="Stand-In" href="#pub-stand-in" venue="CVPR 2026" /><StarCount repo="WeChatCV/Stand-In" />, a lightweight, plug{NB}and{NB}play identity control for video generation with state{NB}of{NB}the{NB}art face similarity, training only 1% extra&nbsp;parameters.</>,
+    <>Designed an identity{NB}preserving image generation algorithm that outperforms IP{NB}Adapter and InstantID with 4× faster inference; deployed a fine{NB}tuned SDXL pipeline in&nbsp;<strong>WeChat&nbsp;Channels</strong>.</>,
   ],
 };
-
-const projectDates: Record<string, string> = { freevideo: 'Oct 2026 – present' };
-
-/** "Bowen Xue, author and maintainer" → "Author and maintainer": it is his own CV. */
-function role(credit: string): string {
-  const text = credit.replace(/^Bowen Xue,\s*/, '');
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
 
 /** Links as text, the way a CV reads; a repository carries its star count. */
 function TextLinks({ links, venue }: { links: Work['links']; venue?: string }) {
@@ -103,33 +99,40 @@ function Entry({ title, when, id, children }: { title: string; when?: string; id
   );
 }
 
+/** The line under a position: the advisors, each linked, or the title held. */
+function Role({ item }: { item: Position }) {
+  if (!item.advisors) return <>{item.role}</>;
+  const last = item.advisors.length - 1;
+  return (
+    <>
+      With{' '}
+      {item.advisors.map(({ name, at }, index) => (
+        <span key={name}>
+          <span className="nowrap">
+            <a className="person" href={people[name]} target="_blank" rel="noopener noreferrer">Prof. {name}</a>
+            {at && <> ({at})</>}
+          </span>
+          {index < last - 1 && ', '}
+          {index === last - 1 && ' and '}
+        </span>
+      ))}
+    </>
+  );
+}
+
 export default function CVPage() {
-  const shownProjects = projects.filter((project) => projectDates[project.id]);
   return (
     <main id="main-content" className="page">
       <StructuredData path="/cv" title={`CV · ${profile.name}`} />
       <header className="cv-head">
         <h1>{profile.name}<span lang="zh">{profile.nameZh}</span></h1>
-        <p className="cv-field">
-          <span>Undergraduate in Computer Science,&nbsp;USTC</span>
-          <span className="cv-field-sep"> · </span>
-          <span>Research intern, Stanford&nbsp;University</span>
-        </p>
+        <p className="cv-field">I work on visual generation, with a focus on controllability and&nbsp;efficiency.</p>
         <div className="cv-contact">
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
           <a href={siteUrl}>{new URL(siteUrl).host}</a>
           <ProfileLinks />
         </div>
       </header>
-
-      <Section id="education" title="Education">
-        <div className="cv-list">
-          <Entry title={`${profile.education.school} (${profile.education.short})`} when={profile.education.when}>
-            <p className="cv-sub">{keepTail(profile.education.degree, 3)}</p>
-            <p className="cv-sub">Expected graduation: {profile.education.graduation}</p>
-          </Entry>
-        </div>
-      </Section>
 
       <Section id="publications" title="Publications">
         <ol className="cv-pubs">
@@ -150,35 +153,20 @@ export default function CVPage() {
         <div className="cv-list">
           {experience.map((item) => (
             <Entry key={item.org} title={item.org} when={item.when}>
-              <p className="cv-sub">
-                {item.role}
-                {item.advisor && <> with <a className="person" href={people[item.advisor]} target="_blank" rel="noopener noreferrer">Prof. {item.advisor}</a></>}
-              </p>
+              <p className="cv-sub"><Role item={item} /></p>
               <ul className="cv-bullets">
                 {workAt[item.org].map((work, index) => <li key={index}>{work}</li>)}
               </ul>
-              <p className="cv-topics">
-                {item.topics.split(', ').map((topic, index, all) => (
-                  <span key={topic}>
-                    <span className="nowrap">{topic}{index < all.length - 1 && ','}</span>
-                    {index < all.length - 1 && ' '}
-                  </span>
-                ))}
-              </p>
             </Entry>
           ))}
         </div>
       </Section>
 
-      <Section id="projects" title="Projects">
+      <Section id="education" title="Education">
         <div className="cv-list">
-          {shownProjects.map((project) => (
-            <Entry key={project.id} id={`project-${project.id}`} title={project.title} when={projectDates[project.id]}>
-              <p className="cv-sub">{role(project.credit)}</p>
-              <p className="cv-text">{keepTail(project.description)}</p>
-              <TextLinks links={project.links} />
-            </Entry>
-          ))}
+          <Entry title={`${profile.education.school} (${profile.education.short})`} when={profile.education.when}>
+            <p className="cv-sub">{profile.education.degree}</p>
+          </Entry>
         </div>
       </Section>
     </main>

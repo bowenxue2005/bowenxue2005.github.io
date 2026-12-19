@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: 'Bowen Xue', template: '%s · Bowen Xue' },
   description,
-  keywords: ['Bowen Xue', '薛博文', 'visual generation', 'video generation', 'diffusion models', 'USTC', 'Stanford'],
+  keywords: ['Bowen Xue', '薛博文', 'visual generation', 'video generation', 'diffusion models', 'USTC', 'UC Berkeley', 'Stanford'],
   authors: [{ name: 'Bowen Xue', url: siteUrl }],
   alternates: {
     canonical: '/',

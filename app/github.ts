@@ -7,10 +7,10 @@
 // Only repositories with a count worth showing belong here; a link to a repo
 // that is not listed simply renders without a badge.
 export const starFallback: Record<string, number> = {
-  'nunchux-ai/nunchaku': 3964,
-  'nunchux-ai/ComfyUI-nunchaku': 2932,
-  'FlashML-org/FreeVideo': 2703,
-  'WeChatCV/Stand-In': 795,
+  'nunchux-ai/nunchaku': 3972,
+  'nunchux-ai/ComfyUI-nunchaku': 2934,
+  'FlashML-org/FreeVideo': 6413,
+  'WeChatCV/Stand-In': 796,
 };
 
 export const trackedRepos = Object.keys(starFallback);
